@@ -5,102 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Siege Hub - Unofficial R6 Pro Scene</title>
   <style>
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: #0a0a0a;
-      color: #e0e0e0;
-      line-height: 1.6;
-    }
-    header {
-      background: #000;
-      padding: 1.5rem 1rem;
-      text-align: center;
-      border-bottom: 2px solid #00aaff;
-    }
-    h1 {
-      margin: 0;
-      color: #00aaff;
-      font-size: 2.5rem;
-    }
-    header p {
-      margin: 0.5rem 0 0;
-      color: #aaa;
-      font-size: 1.1rem;
-    }
+    body { margin:0; font-family:Arial,sans-serif; background:#0a0a0a; color:#e0e0e0; line-height:1.6; }
+    header { background:#000; padding:1.5rem; text-align:center; border-bottom:2px solid #00aaff; }
+    h1 { margin:0; color:#00aaff; font-size:2.5rem; }
+    header p { margin:0.5rem 0 0; color:#aaa; font-size:1.1rem; }
 
-    /* Sticky Nav Bar */
-    nav {
-      position: sticky;
-      top: 0;
-      background: #111;
-      padding: 0.8rem 0;
-      border-bottom: 1px solid #222;
-      z-index: 1000;
-    }
-    .nav-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 1rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.2rem;
-      justify-content: center;
-    }
-    nav a {
-      color: #ccc;
-      text-decoration: none;
-      font-size: 0.95rem;
-      padding: 0.5rem 0.8rem;
-      transition: all 0.2s;
-    }
-    nav a:hover {
-      color: #00aaff;
-      background: #222;
-      border-radius: 4px;
-    }
+    nav { position:sticky; top:0; background:#111; padding:0.8rem 0; border-bottom:1px solid #222; z-index:1000; }
+    .nav-container { max-width:1200px; margin:0 auto; padding:0 1rem; display:flex; flex-wrap:wrap; gap:1.2rem; justify-content:center; }
+    nav a { color:#ccc; text-decoration:none; font-size:0.95rem; padding:0.5rem 0.8rem; transition:all 0.2s; }
+    nav a:hover { color:#00aaff; background:#222; border-radius:4px; }
 
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 2rem 1rem;
-    }
-    .intro {
-      text-align: center;
-      margin-bottom: 3rem;
-    }
-    .feature {
-      background: #111;
-      margin: 1.8rem 0;
-      padding: 1.8rem;
-      border-radius: 8px;
-      border: 1px solid #333;
-    }
-    .feature h2 {
-      margin-top: 0;
-      color: #00aaff;
-      font-size: 1.6rem;
-    }
-    footer {
-      text-align: center;
-      padding: 2rem;
-      background: #000;
-      font-size: 0.9rem;
-      color: #888;
-      border-top: 1px solid #333;
-    }
+    .container { max-width:1100px; margin:0 auto; padding:2rem 1rem; }
+    .intro { text-align:center; margin-bottom:3rem; }
+    .feature { background:#111; margin:1.8rem 0; padding:1.8rem; border-radius:8px; border:1px solid #333; }
+    .feature h2 { margin-top:0; color:#00aaff; font-size:1.6rem; }
 
-    @media (max-width: 768px) {
-      .nav-container {
-        gap: 0.8rem;
-        justify-content: flex-start;
-        overflow-x: auto;
-        white-space: nowrap;
-      }
-      nav a {
-        font-size: 0.9rem;
-        padding: 0.4rem 0.6rem;
-      }
+    /* Tier Filter Styles */
+    .filter-row { margin-bottom:1.5rem; display:flex; flex-wrap:wrap; gap:1rem; align-items:center; }
+    .filter-row label { font-weight:bold; color:#aaa; }
+    .filter-row select { padding:0.6rem; background:#222; color:#e0e0e0; border:1px solid #444; border-radius:4px; font-size:1rem; }
+
+    .tier-content { display:none; }
+    .tier-content.active { display:block; }
+
+    footer { text-align:center; padding:2rem; background:#000; font-size:0.9rem; color:#888; border-top:1px solid #333; }
+
+    @media (max-width:768px) {
+      .nav-container { gap:0.8rem; justify-content:flex-start; overflow-x:auto; white-space:nowrap; }
+      nav a { font-size:0.9rem; padding:0.4rem 0.6rem; }
     }
   </style>
 </head>
@@ -117,15 +49,7 @@
       <a href="#player-card">Player Cards</a>
       <a href="#strats">Map Strats</a>
       <a href="#casters">Casters</a>
-      <a href="#bans">Ban/Pick</a>
-      <a href="#timeline">Timelines</a>
-      <a href="#overlay">Overlay</a>
-      <a href="#utility">Utility</a>
-      <a href="#economy">Economy</a>
-      <a href="#meta">Meta Graphs</a>
-      <a href="#winrate">Win Rates</a>
-      <a href="#transfers">Transfers</a>
-      <a href="#spotlight">Spotlight</a>
+      <!-- Add more later: <a href="#transfers">Transfers</a> etc. -->
     </div>
   </nav>
 
@@ -134,75 +58,104 @@
     <!-- Home / Intro -->
     <div class="intro" id="home">
       <h2>Welcome to Siege Hub</h2>
-      <p>The go-to spot for pro Rainbow Six Siege info. Real-time stats, breakdowns, transfers, casters, and deep dives into T1–T5 play. No fluff, no ads, just the scene.</p>
+      <p>Focus on pro Rainbow Six Siege: player careers, map strategies, and casters across T1–T5 tiers. Filter by level below.</p>
     </div>
 
-    <!-- Features -->
+    <!-- 1. Player Card Hover -->
     <div class="feature" id="player-card">
       <h2>Player Card Hover → YT Career Arc</h2>
-      <p>Hover over any pro player to see career highlights, role shifts (T3 support → T1 IGL), op evolution clips from our YouTube archive.</p>
+      <p>Hover over any pro player to see career highlights, role shifts, op evolution clips from our archive.</p>
+
+      <div class="filter-row">
+        <label>Filter by Tier:</label>
+        <select id="player-tier-filter" onchange="filterTier('player-tier-filter', 'player-content')">
+          <option value="all">All Tiers</option>
+          <option value="t1">T1</option>
+          <option value="t2">T2</option>
+          <option value="t3">T3</option>
+          <option value="t4">T4</option>
+          <option value="t5">T5</option>
+        </select>
+      </div>
+
+      <div id="player-content-all" class="tier-content active">
+        <p>All tiers player examples go here (default view).</p>
+      </div>
+      <div id="player-content-t1" class="tier-content">
+        <p>T1 players: e.g. Shaiiko career arc, top plays from SI/Majors.</p>
+      </div>
+      <div id="player-content-t2" class="tier-content">
+        <p>T2 players: Challenger Series standouts, path to T1.</p>
+      </div>
+      <!-- Add t3, t4, t5 divs similarly when ready -->
     </div>
 
+    <!-- 2. Live Map Strats Guide -->
     <div class="feature" id="strats">
       <h2>Live Map Strats Guide</h2>
-      <p>Why certain operators are deadweight on specific maps (no Ashe on Nighthaven). Real-time team execute predictions.</p>
+      <p>Operator picks, why certain ops are avoided on maps, real-time execute predictions.</p>
+
+      <div class="filter-row">
+        <label>Filter by Tier:</label>
+        <select id="strats-tier-filter" onchange="filterTier('strats-tier-filter', 'strats-content')">
+          <option value="all">All Tiers</option>
+          <option value="t1">T1 (Pro League)</option>
+          <option value="t2">T2</option>
+          <option value="t3">T3</option>
+          <option value="t4">T4</option>
+          <option value="t5">T5</option>
+        </select>
+      </div>
+
+      <div id="strats-content-all" class="tier-content active">
+        <p>All tiers strats (default).</p>
+      </div>
+      <div id="strats-content-t1" class="tier-content">
+        <p>T1 examples: Nighthaven south push meta, no Ashe rationale.</p>
+      </div>
+      <!-- Add more tier divs as needed -->
     </div>
 
+    <!-- 4. Caster Directory -->
     <div class="feature" id="casters">
       <h2>Caster Directory</h2>
-      <p>Verified volunteers + pros. Schedules, Twitch links, event history. Submit to get featured.</p>
-    </div>
+      <p>Verified casters (volunteer & pro). Schedules, Twitch links, event history.</p>
 
-    <div class="feature" id="bans">
-      <h2>Op Ban/Pick Tracker</h2>
-      <p>Live bans, picks, and patch notes. “Why FaZe banned Clash — vault deny nerf.”</p>
-    </div>
+      <div class="filter-row">
+        <label>Filter by Tier:</label>
+        <select id="casters-tier-filter" onchange="filterTier('casters-tier-filter', 'casters-content')">
+          <option value="all">All Tiers</option>
+          <option value="t1">T1 Events</option>
+          <option value="t2">T2</option>
+          <option value="t3">T3</option>
+          <option value="t4">T4</option>
+          <option value="t5">T5 / Community</option>
+        </select>
+      </div>
 
-    <div class="feature" id="timeline">
-      <h2>Team Timeline</h2>
-      <p>Full roster history with sources. “JJ joined after Envy collapse, replaced UUNO Day 3.”</p>
-    </div>
-
-    <div class="feature" id="overlay">
-      <h2>Live Match Overlay</h2>
-      <p>Phone-friendly HUD — utility left, plant status, economy. “One C4 away. Expect north rotate.”</p>
-    </div>
-
-    <div class="feature" id="utility">
-      <h2>Live Utility Breakdown</h2>
-      <p>Tick off flashes, C4s, smokes. “They’re out of nades — force the hold.”</p>
-    </div>
-
-    <div class="feature" id="economy">
-      <h2>Per-Round Economy Tracker</h2>
-      <p>4500 → 3200 → 5200. Shows if they’re saving, all-in, or broke. “They skipped Hibana — IQ next.”</p>
-    </div>
-
-    <div class="feature" id="meta">
-      <h2>Meta Shift Graphs Post-Patch</h2>
-      <p>Winrate drops after nerfs. “Clash pick rate: 12% → 2%.”</p>
-    </div>
-
-    <div class="feature" id="winrate">
-      <h2>Op Win Rates by Map Layer</h2>
-      <p>“Ace on Oregon Basement — 68%. Lobby — 32%.” Site-specific, no guesswork.</p>
-    </div>
-
-    <div class="feature" id="transfers">
-      <h2>Transfer News Feed</h2>
-      <p>Sourced only. No rumors. “G2 signs T4 rookie — tweet link.”</p>
-    </div>
-
-    <div class="feature" id="spotlight">
-      <h2>Lower Tier Spotlight</h2>
-      <p>Weekly deep dive: one T3/T4 team — roster story, best map, hidden gem player.</p>
+      <div id="casters-content-all" class="tier-content active">
+        <p>All casters list (default).</p>
+      </div>
+      <div id="casters-content-t1" class="tier-content">
+        <p>T1 casters: e.g. official broadcast names, upcoming Majors.</p>
+      </div>
+      <!-- Add more -->
     </div>
 
   </div>
 
   <footer>
-    Not affiliated with Ubisoft. Built for the scene, by the scene.
+    Not affiliated with Ubisoft. Built for the scene.
   </footer>
+
+  <script>
+    function filterTier(selectId, contentPrefix) {
+      const selected = document.getElementById(selectId).value;
+      const contents = document.querySelectorAll(`[id^="${contentPrefix}-"]`);
+      contents.forEach(el => el.classList.remove('active'));
+      document.getElementById(`${contentPrefix}-${selected}`).classList.add('active');
+    }
+  </script>
 
 </body>
 </html>
