@@ -7,14 +7,14 @@
   <style>
     body {
       margin: 0;
-      font-family: Arial, sans-serif;
+      font-family: Arial, Helvetica, sans-serif;
       background: #0a0a0a;
       color: #e0e0e0;
       line-height: 1.6;
     }
     header {
       background: #000;
-      padding: 1.5rem;
+      padding: 1.5rem 1rem;
       text-align: center;
       border-bottom: 2px solid #00aaff;
     }
@@ -23,42 +23,63 @@
       color: #00aaff;
       font-size: 2.5rem;
     }
+    header p {
+      margin: 0.5rem 0 0;
+      color: #aaa;
+      font-size: 1.1rem;
+    }
+
+    /* Sticky Nav Bar */
     nav {
-      background: #1a1a1a;
-      padding: 0.5rem 0;
-      border-bottom: 1px solid #333;
+      position: sticky;
+      top: 0;
+      background: #111;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid #222;
+      z-index: 1000;
     }
     .nav-container {
-      max-width: 1100px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 0 1rem;
       display: flex;
-      gap: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      justify-content: center;
     }
     nav a {
       color: #ccc;
       text-decoration: none;
-      font-size: 1rem;
-      transition: color 0.3s;
+      font-size: 0.95rem;
+      padding: 0.5rem 0.8rem;
+      transition: all 0.2s;
     }
     nav a:hover {
       color: #00aaff;
+      background: #222;
+      border-radius: 4px;
     }
+
     .container {
       max-width: 1100px;
       margin: 0 auto;
       padding: 2rem 1rem;
     }
+    .intro {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
     .feature {
       background: #111;
-      margin: 1.5rem 0;
-      padding: 1.5rem;
+      margin: 1.8rem 0;
+      padding: 1.8rem;
       border-radius: 8px;
       border: 1px solid #333;
     }
     .feature h2 {
       margin-top: 0;
       color: #00aaff;
+      font-size: 1.6rem;
     }
     footer {
       text-align: center;
@@ -68,28 +89,36 @@
       color: #888;
       border-top: 1px solid #333;
     }
-    @media (max-width: 600px) {
+
+    @media (max-width: 768px) {
+      .nav-container {
+        gap: 0.8rem;
+        justify-content: flex-start;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
       nav a {
         font-size: 0.9rem;
+        padding: 0.4rem 0.6rem;
       }
     }
   </style>
 </head>
 <body>
+
   <header>
     <h1>Siege Hub</h1>
-    <p>Unofficial Rainbow Six Siege Pro Scene</p>
+    <p>Unofficial Rainbow Six Siege Pro Scene – Fast, Accurate, Community-Driven</p>
   </header>
 
   <nav>
     <div class="nav-container">
       <a href="#home">Home</a>
-      <a href="#player-card">Player Card</a>
+      <a href="#player-card">Player Cards</a>
       <a href="#strats">Map Strats</a>
       <a href="#casters">Casters</a>
-      <a href="#replays">Replays</a>
       <a href="#bans">Ban/Pick</a>
-      <a href="#timeline">Timeline</a>
+      <a href="#timeline">Timelines</a>
       <a href="#overlay">Overlay</a>
       <a href="#utility">Utility</a>
       <a href="#economy">Economy</a>
@@ -100,75 +129,80 @@
     </div>
   </nav>
 
-  <div class="container" id="home">
-    <div class="feature">
-      <h2 id="player-card">Player Card Hover → YT Career Arc</h2>
+  <div class="container">
+
+    <!-- Home / Intro -->
+    <div class="intro" id="home">
+      <h2>Welcome to Siege Hub</h2>
+      <p>The go-to spot for pro Rainbow Six Siege info. Real-time stats, breakdowns, transfers, casters, and deep dives into T1–T5 play. No fluff, no ads, just the scene.</p>
+    </div>
+
+    <!-- Features -->
+    <div class="feature" id="player-card">
+      <h2>Player Card Hover → YT Career Arc</h2>
       <p>Hover over any pro player to see career highlights, role shifts (T3 support → T1 IGL), op evolution clips from our YouTube archive.</p>
     </div>
 
-    <div class="feature">
-      <h2 id="strats">Live Map Strats Guide</h2>
+    <div class="feature" id="strats">
+      <h2>Live Map Strats Guide</h2>
       <p>Why certain operators are deadweight on specific maps (no Ashe on Nighthaven). Real-time team execute predictions.</p>
     </div>
 
-    <div class="feature">
-      <h2 id="casters">Caster Directory</h2>
+    <div class="feature" id="casters">
+      <h2>Caster Directory</h2>
       <p>Verified volunteers + pros. Schedules, Twitch links, event history. Submit to get featured.</p>
     </div>
 
-    <div class="feature">
-      <h2 id="replays">Replay Archive</h2>
-      <p>Timestamped clips & full LCQ rounds. Short highlights first — no full VOD dumps.</p>
-    </div>
-
-    <div class="feature">
-      <h2 id="bans">Op Ban/Pick Tracker</h2>
+    <div class="feature" id="bans">
+      <h2>Op Ban/Pick Tracker</h2>
       <p>Live bans, picks, and patch notes. “Why FaZe banned Clash — vault deny nerf.”</p>
     </div>
 
-    <div class="feature">
-      <h2 id="timeline">Team Timeline</h2>
+    <div class="feature" id="timeline">
+      <h2>Team Timeline</h2>
       <p>Full roster history with sources. “JJ joined after Envy collapse, replaced UUNO Day 3.”</p>
     </div>
 
-    <div class="feature">
-      <h2 id="overlay">Live Match Overlay</h2>
+    <div class="feature" id="overlay">
+      <h2>Live Match Overlay</h2>
       <p>Phone-friendly HUD — utility left, plant status, economy. “One C4 away. Expect north rotate.”</p>
     </div>
 
-    <div class="feature">
-      <h2 id="utility">Live Utility Breakdown</h2>
+    <div class="feature" id="utility">
+      <h2>Live Utility Breakdown</h2>
       <p>Tick off flashes, C4s, smokes. “They’re out of nades — force the hold.”</p>
     </div>
 
-    <div class="feature">
-      <h2 id="economy">Per-Round Economy Tracker</h2>
+    <div class="feature" id="economy">
+      <h2>Per-Round Economy Tracker</h2>
       <p>4500 → 3200 → 5200. Shows if they’re saving, all-in, or broke. “They skipped Hibana — IQ next.”</p>
     </div>
 
-    <div class="feature">
-      <h2 id="meta">Meta Shift Graphs Post-Patch</h2>
+    <div class="feature" id="meta">
+      <h2>Meta Shift Graphs Post-Patch</h2>
       <p>Winrate drops after nerfs. “Clash pick rate: 12% → 2%.”</p>
     </div>
 
-    <div class="feature">
-      <h2 id="winrate">Op Win Rates by Map Layer</h2>
+    <div class="feature" id="winrate">
+      <h2>Op Win Rates by Map Layer</h2>
       <p>“Ace on Oregon Basement — 68%. Lobby — 32%.” Site-specific, no guesswork.</p>
     </div>
 
-    <div class="feature">
-      <h2 id="transfers">Transfer News Feed</h2>
+    <div class="feature" id="transfers">
+      <h2>Transfer News Feed</h2>
       <p>Sourced only. No rumors. “G2 signs T4 rookie — tweet link.”</p>
     </div>
 
-    <div class="feature">
-      <h2 id="spotlight">Lower Tier Spotlight</h2>
+    <div class="feature" id="spotlight">
+      <h2>Lower Tier Spotlight</h2>
       <p>Weekly deep dive: one T3/T4 team — roster story, best map, hidden gem player.</p>
     </div>
+
   </div>
 
   <footer>
-    Not affiliated with Ubisoft. Built for pros, by the scene.
+    Not affiliated with Ubisoft. Built for the scene, by the scene.
   </footer>
+
 </body>
 </html>
